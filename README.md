@@ -16,4 +16,4 @@
 | `cutout.js` | 照片去背（MediaPipe） |
 | `app.js` | 介面、衣架、換裝、下載 |
 
-`local/` 放個人頭像，不會進版本控制。字型是源石黑體，授權見 `fonts/OFL.txt`。
+`crew.js` 是開場就在的人；清空它，開場會改成三個代班的小矮人。字型是源石黑體，授權見 `fonts/OFL.txt`。
