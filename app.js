@@ -9,7 +9,10 @@ function save() {
   try { localStorage.paperdolls = JSON.stringify(dolls.map(({ name, head, look, on, act }) => ({ name, head, look, on, act }))); }
   catch { say('瀏覽器的空間滿了，新的人關掉網頁後不會留下。先下載再刪掉幾個'); }
 }
-function make(o) { const d = rig({ on: true, act: '', look: dress(), ...o }); d.z = S; return d; }
+function make(o) { const d = rig({ on: true, act: '', look: dress(), ...o }); d.z = S; d.look.prop ||= { style: 'none', c: [], x: 0, y: 0, s: 1, r: 0, l: 1 };
+  d.head.nose ||= window.CREW?.find(c => c.head.src === d.head.src)?.head.nose;      // 舊存檔沒有鼻子位置
+  return d;
+}
 function place(d) {                                  // 直接放到定位
   d.z = d.on ? S : railZ; const u = d.on ? d.home / d.z : d.hook / d.z;
   d.x = u; d.y = d.on ? d.floor / d.z - sole(d) : railY / d.z + HANG; d.a = 0; still(d, 1);
@@ -66,7 +69,7 @@ function paint() {
     }
     ctx.save(); ctx.scale(d.z, d.z); drawDoll(ctx, d); ctx.restore();
   }
-  if (edit) handles();
+  if (edit && edit.look[part].style !== 'none') handles();
   if (!dolls.some(d => d.on) && !edit && !held) {
     ctx.fillStyle = '#6b675c'; ctx.textAlign = 'center'; ctx.font = '22px GenSeki, "PingFang TC"';
     ctx.fillText(dolls.length ? '大家都下班了。拉一個下來。' : '一個人都沒有。放張照片吧。', W / 2, (railEnd + H) / 2);
@@ -91,7 +94,8 @@ function handles() {
 }
 function partAt(x, y) {
   const ux = x / edit.z, uy = y / edit.z;
-  for (const [p, s] of [['hand', -1], ['hand', 1], ['shoe', -1], ['shoe', 1], ['hat', -1], ['top', -1], ['face', -1]]) {
+  for (const [p, s] of [['hand', -1], ['hand', 1], ['shoe', -1], ['shoe', 1], ['prop', -1], ['hat', -1], ['top', -1], ['face', -1]]) {
+    if (edit.look[p].style === 'none') continue;
     const q = placed(edit, p, s).inverse().transformPoint({ x: ux, y: uy }), b = boxOf(edit, p);
     if (q.x > b[0] && q.x < b[2] && q.y > b[1] && q.y < b[3]) return [p, s];
   }
@@ -99,7 +103,7 @@ function partAt(x, y) {
 }
 function editDown(x, y) {
   const k = knob(); let way = 'move';
-  if (hypot(k.x - x, k.y - y) < 22) way = limbPart(part) ? 'stretch' : 'turn';
+  if (edit.look[part].style !== 'none' && hypot(k.x - x, k.y - y) < 22) way = limbPart(part) ? 'stretch' : 'turn';
   else { const p = partAt(x, y); if (!p) return false; [part, side] = p; slot = 0; panel(); if (limbPart(part)) way = 'stretch'; }
   const L = edit.look[part], c = limbPart(part) ? null : toScreen(frameOf(edit, part, side).translate(L.x, L.y), 0, 0);
   held = { d: edit, way, sx: x, sy: y, from: { ...L }, c, moved: false }; return true;
@@ -166,6 +170,10 @@ function open(d) {
 }
 function panel() {
   const L = edit.look[part], w = WEAR[part], st = w.styles[L.style];
+  $('#suits').replaceChildren(...Object.entries(SUITS).map(([name, suit]) => button(name, PARTS.every(p => !suit[p] || suit[p][0] === edit.look[p].style), () => {
+    for (const [p, [style, ...c]] of Object.entries(suit)) Object.assign(edit.look[p], { style, c });
+    slot = 0; panel(); save();
+  })));
   $('#tabs').replaceChildren(...PARTS.map(p => button(WEAR[p].label, p === part, () => { part = p; slot = 0; panel(); })));
   $('#styles').replaceChildren(...Object.entries(w.styles).map(([k, s]) => button(s.name, k === L.style, () => { L.style = k; slot = 0; while (L.c.length < s.n) L.c.push(any(COLORS)); panel(); save(); })));
   const n = st?.n || 0;

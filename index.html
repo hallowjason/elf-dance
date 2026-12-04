@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="放張照片，變成可以換裝、可以亂甩的紙娃娃">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 27Q16 18 29 27L17 4Z' fill='%23e66f4a'/></svg>">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <canvas id="stage" aria-label="小矮人舞台"></canvas>
@@ -24,6 +24,7 @@
 </nav>
 <aside id="panel" hidden aria-label="換裝">
   <div class="top"><input id="name" aria-label="名字" maxlength="12"><button id="done" class="main">換好了</button></div>
+  <div id="suits" class="chips soft" aria-label="整套換"></div>
   <div id="tabs" class="chips" aria-label="部位"></div>
   <div id="styles" class="chips soft" aria-label="款式"></div>
   <div id="slots" aria-label="要換的顏色"></div>
@@ -33,10 +34,10 @@
     <select id="act" aria-label="這個人的動作"><option value="">跟大家一起</option><option value="dance">只管跳舞</option><option value="wave">只管揮手</option><option value="jump">只管跳高</option><option value="flail">只管亂甩</option><option value="rest">只管發呆</option></select></div>
   <div class="row end"><button id="dl">下載圖片</button><button id="hang"></button><button id="remove">刪除</button></div>
 </aside>
-<script src="crew.js"></script>
-<script src="wardrobe.js"></script>
-<script src="doll.js"></script>
-<script src="cutout.js"></script>
-<script src="app.js"></script>
+<script src="crew.js?v=4"></script>
+<script src="wardrobe.js?v=4"></script>
+<script src="doll.js?v=4"></script>
+<script src="cutout.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

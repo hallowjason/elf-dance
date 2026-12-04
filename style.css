@@ -1,5 +1,5 @@
-@font-face{font-family:GenSeki;font-weight:400;font-display:swap;src:url(fonts/genseki-400.woff2) format("woff2")}
-@font-face{font-family:GenSeki;font-weight:700;font-display:swap;src:url(fonts/genseki-700.woff2) format("woff2")}
+@font-face{font-family:GenSeki;font-weight:400;font-display:swap;src:url(fonts/genseki-400.woff2?v=3) format("woff2")}
+@font-face{font-family:GenSeki;font-weight:700;font-display:swap;src:url(fonts/genseki-700.woff2?v=3) format("woff2")}
 :root{--paper:oklch(.955 .010 95);--sheet:oklch(.995 .003 95);--ink:oklch(.24 .012 95);--dim:oklch(.48 .010 95);--soft:oklch(.92 .012 95);--coral:oklch(.62 .17 38);--green:oklch(.50 .10 158);color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -26,7 +26,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
 .chips{display:flex;flex-wrap:wrap;gap:2px;margin:0 -6px 10px}
 .chips button{padding:6px 11px}
 #tabs{flex-wrap:nowrap;gap:0;justify-content:space-between}
-#tabs button{padding:6px 8px}
+#tabs button{padding:6px 5px}
+#suits button{background:var(--soft)}
+#suits{gap:6px;margin-bottom:14px}
+#suits button[aria-pressed=true]{background:var(--green);color:var(--sheet)}
 .soft button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:700}
 #slots{display:flex;gap:10px;margin:4px 0 12px}
 #slots button,#colors button{padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px oklch(.24 .012 95/.16)}

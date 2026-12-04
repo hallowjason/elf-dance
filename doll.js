@@ -124,7 +124,7 @@ const deg = r => r * 180 / PI;
 function frameOf(d, part, side = -1) {
   const body = new DOMMatrix().translate(d.x, d.y).rotate(deg(d.a));
   if (part === 'top') return body;
-  if (part === 'hat' || part === 'face') return body.translate(0, NECK).rotate(deg(d.h)).translate(0, -NECK).translate(...WEAR[part].at);
+  if (part === 'hat' || part === 'face' || part === 'prop') return body.translate(0, NECK).rotate(deg(d.h)).translate(0, -NECK).translate(...WEAR[part].at).translate(...(part === 'prop' && d.head.nose || [0, 0]));
   const l = d.limbs.find(l => l.side === side && l.kind === (part === 'hand' || part === 'arm' ? 'arm' : 'leg'));
   let dir = atan2(l.end.y - l.mid.y, l.end.x - l.mid.x) - PI / 2; dir = atan2(sin(dir), cos(dir));
   if (l.kind === 'leg') dir *= 1 - d.up * .8;
@@ -132,7 +132,7 @@ function frameOf(d, part, side = -1) {
 }
 function placed(d, part, side) { const k = d.look[part]; return frameOf(d, part, side).translate(k.x, k.y).rotate(deg(k.r)).scale(k.s); }
 function boxOf(d, part) {
-  if (part !== 'face') return WEAR[part].box;
+  if (part !== 'face') return WEAR[part].styles[d.look[part].style].box || WEAR[part].box;
   const h = d.head; if (!h.src) return [-122, -135, 122, 118];
   const cx = h.x, cy = CHIN + h.y - WEAR.face.at[1]; return [max(-150, cx - h.w / 2), max(-160, cy - h.h / 2), min(150, cx + h.w / 2), min(130, cy + h.h / 2)];
 }
@@ -196,6 +196,6 @@ function drawDoll(c, d, shadow = true) {
     c.save(); if (pass === SHADE) c.translate(5, 9);
     limb(c, pass, d, d.limbs[2]); limb(c, pass, d, d.limbs[3]);
     piece(c, pass, d, 'face'); limb(c, pass, d, d.limbs[0]); limb(c, pass, d, d.limbs[1]);
-    piece(c, pass, d, 'top'); piece(c, pass, d, 'hat'); c.restore();
+    piece(c, pass, d, 'top'); piece(c, pass, d, 'prop'); piece(c, pass, d, 'hat'); c.restore();
   }
 }
