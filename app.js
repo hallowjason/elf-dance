@@ -227,13 +227,11 @@ function zip(files) {
   }
   return new Blob([...body, ...dir, rec(0x06054b50, [[2, 0], [2, 0], [2, files.length], [2, files.length], [4, dirLen], [4, at], [2, 0]])], { type: 'application/zip' });
 }
-$('#dl').onclick = async () => give(await png(edit), clean(edit.name) + '.png');
-$('#dlall').onclick = async () => {
-  if (!dolls.length) return say('還沒有人可以下載，先放張照片');
-  say('正在打包…'); const files = [], used = {};
+async function pngZip() {
+  const files = [], used = {};
   for (const d of dolls) { const n = clean(d.name), k = used[n] = (used[n] || 0) + 1; files.push({ name: n + (k > 1 ? `-${k}` : '') + '.png', data: new Uint8Array(await (await png(d)).arrayBuffer()) }); }
-  give(zip(files), '小矮人.zip'); say(`打包好了，一共 ${files.length} 個人`);
-};
+  return zip(files);
+}
 
 // ── 放照片 ──
 async function upload(files) {

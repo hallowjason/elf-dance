@@ -1,5 +1,5 @@
-@font-face{font-family:GenSeki;font-weight:400;font-display:swap;src:url(fonts/genseki-400.woff2?v=3) format("woff2")}
-@font-face{font-family:GenSeki;font-weight:700;font-display:swap;src:url(fonts/genseki-700.woff2?v=3) format("woff2")}
+@font-face{font-family:GenSeki;font-weight:400;font-display:swap;src:url(fonts/genseki-400.woff2?v=5) format("woff2")}
+@font-face{font-family:GenSeki;font-weight:700;font-display:swap;src:url(fonts/genseki-700.woff2?v=5) format("woff2")}
 :root{--paper:oklch(.955 .010 95);--sheet:oklch(.995 .003 95);--ink:oklch(.24 .012 95);--dim:oklch(.48 .010 95);--soft:oklch(.92 .012 95);--coral:oklch(.62 .17 38);--green:oklch(.50 .10 158);color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -45,6 +45,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
 .row button,.row select{padding:8px 10px}
 .end{margin-top:4px}
 #remove{color:oklch(.50 .18 30)}
+#save{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);border:0;border-radius:28px;padding:24px;background:var(--sheet);color:var(--ink);box-shadow:0 1px 2px oklch(.24 .012 95/.08),0 18px 50px -18px oklch(.24 .012 95/.28)}
+#save::backdrop{background:oklch(.24 .012 95/.28)}
+#save h2{margin:0 0 12px;font-size:22px}
+#save h3{margin:0 0 2px;font-size:13px;font-weight:400;color:var(--dim)}
+#note{margin:6px 0 0;min-height:3em}
+#save .main{font-variant-numeric:tabular-nums}
+button:disabled{cursor:default;opacity:.6}
 @media(max-width:640px){
 header{padding:12px 14px;flex-wrap:wrap;gap:2px 10px}#status{font-size:13px}h1{font-size:20px}.tools{margin:0 -10px;width:calc(100% + 20px);justify-content:space-between;gap:0}.tools button{padding:8px 10px}.tools .main{padding:8px 14px}
 #actions button{padding:9px 13px;font-size:16px}

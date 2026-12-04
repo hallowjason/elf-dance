@@ -33,22 +33,22 @@ function rescale(d, z) {
 }
 
 function pose(d, l, t, m) {
-  const s = l.side, b = t * PI * 3.8 + (d.row || 0), k = d.seed, L = len(d, l);
+  const s = l.side, b = t * 12 + (d.row || 0), k = d.seed, L = len(d, l);
   if (l.kind === 'arm') {
     if (m === 'dance') return { x: s * L * (.72 + .12 * cos(b)), y: -s * L * .73 * sin(b / 2) };
-    if (m === 'wave') return s > 0 ? { x: L * (.66 + .32 * sin(t * 11 + k)), y: -L * .74 } : { x: -L * .6, y: L * .74 };
-    if (m === 'jump') return { x: s * L * .64, y: L * (.5 - 1.25 * max(0, sin(t * 5 + k))) };
-    if (m === 'flail') return { x: s * L * .46 + L * .76 * sin(t * 13 + k * s), y: L * .96 * sin(t * 10.3 + k * 2 + s) };
+    if (m === 'wave') return s > 0 ? { x: L * (.66 + .32 * sin(t * 12 + k)), y: -L * .74 } : { x: -L * .6, y: L * .74 };
+    if (m === 'jump') return { x: s * L * .64, y: L * (.5 - 1.25 * max(0, sin(t * 4 + k))) };
+    if (m === 'flail') return { x: s * L * .46 + L * .76 * sin(t * 14 + k * s), y: L * .96 * sin(t * 10 + k * 2 + s) };
     return { x: s * L * .6, y: L * .76 + 3 * sin(t * 2 + k) };
   }
   if (m === 'dance') return { x: s * 6, y: -48 * max(0, s * sin(b / 2)) };
-  if (m === 'flail') { const f = max(0, sin(t * 9 + k + s * 1.6)); return { x: s * (14 + 45 * f), y: -60 * f }; }
+  if (m === 'flail') { const f = max(0, sin(t * 10 + k + s * 1.6)); return { x: s * (14 + 45 * f), y: -60 * f }; }
   return { x: 0, y: 0 };
 }
 
 // env：{ mode, floor, home, left, right, hook, grab, still }，長度都已換成這個娃娃的單位
 function step(d, dt, t, env) {
-  const m = env.mode, g = env.grab, b = t * PI * 3.8 + (d.row || 0), stand = env.floor - sole(d);
+  const m = env.mode, g = env.grab, b = t * 12 + (d.row || 0), stand = env.floor - sole(d);
   if (env.still) {
     const q = min(1, dt * 12);
     d.x += (env.home - d.x) * q; d.y += (stand - d.y) * q; d.a += (0 - atan2(sin(d.a), cos(d.a))) * q; d.h *= 1 - q;
@@ -75,11 +75,11 @@ function step(d, dt, t, env) {
     if (d.air) d.va += (tq - d.va * 2.2 - (g ? 0 : 30 * sin(d.a))) * dt;
     else {
       const sway = m === 'dance' ? 16 * sin(b / 2) : m === 'flail' ? 14 * sin(t * 8 + d.seed) : 0;
-      const bob = m === 'dance' ? 14 * (.5 + .5 * cos(b)) : m === 'flail' ? 12 * abs(sin(t * 9 + d.seed)) : 3 + 3 * sin(t * 2 + d.seed);
-      const tilt = m === 'dance' ? .07 * sin(b / 2) : m === 'flail' ? .16 * sin(t * 7 + d.seed) : 0;
+      const bob = m === 'dance' ? 14 * (.5 + .5 * cos(b)) : m === 'flail' ? 12 * abs(sin(t * 10 + d.seed)) : 3 + 3 * sin(t * 2 + d.seed);
+      const tilt = m === 'dance' ? .07 * sin(b / 2) : m === 'flail' ? .16 * sin(t * 6 + d.seed) : 0;
       fx = 130 * max(-400, min(400, env.home + sway - d.x)) - 18 * d.vx; fy = 420 * (stand + bob - d.y) - 26 * d.vy;
       d.va += (190 * (tilt - d.a) - 17 * d.va) * dt;
-      if (m === 'jump' && sin(t * 5 + d.seed) > .9 && !g) { d.vy = -1050; d.air = true; }
+      if (m === 'jump' && sin(t * 4 + d.seed) > .9 && !g) { d.vy = -1050; d.air = true; }
     }
     d.vx += fx * dt; d.vy += fy * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.a += d.va * dt;
     if (d.air && d.y > stand && !(g && g.limb)) {
