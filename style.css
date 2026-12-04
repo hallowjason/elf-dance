@@ -1,0 +1,48 @@
+@font-face{font-family:GenSeki;font-weight:400;font-display:swap;src:url(fonts/genseki-400.woff2) format("woff2")}
+@font-face{font-family:GenSeki;font-weight:700;font-display:swap;src:url(fonts/genseki-700.woff2) format("woff2")}
+:root{--paper:oklch(.955 .010 95);--sheet:oklch(.995 .003 95);--ink:oklch(.24 .012 95);--dim:oklch(.48 .010 95);--soft:oklch(.92 .012 95);--coral:oklch(.62 .17 38);--green:oklch(.50 .10 158);color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 15px/1.5 GenSeki,"PingFang TC","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.held{cursor:grabbing}
+button,select,.main{font:inherit;color:inherit;background:none;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out}
+button:hover,select:hover{background:var(--soft)}
+.main{background:var(--coral);color:var(--sheet);font-weight:700;padding:8px 20px}
+.main:hover{background:oklch(.56 .17 38)}
+.main input{position:absolute;opacity:0;width:1px;height:1px}
+:focus-visible,.main:focus-within{outline:2px solid var(--green);outline-offset:2px}
+header{position:fixed;inset:0 0 auto;padding:18px 28px;display:flex;align-items:center;gap:18px;pointer-events:none}
+header>*{pointer-events:auto}
+h1{margin:0;font-size:24px;line-height:1.2;font-weight:700;white-space:nowrap}
+#status{margin:0;color:var(--dim);flex:1;min-width:0}
+.tools{display:flex;gap:4px;align-items:center}
+#actions{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex}
+#actions button{font-size:17px;padding:9px 18px}
+button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+#panel{position:fixed;right:24px;top:84px;width:332px;max-height:calc(100% - 104px);overflow:auto;background:var(--sheet);border-radius:28px;padding:20px;box-shadow:0 1px 2px oklch(.24 .012 95/.08),0 18px 50px -18px oklch(.24 .012 95/.28)}
+.top{display:flex;gap:10px;margin-bottom:14px}
+#name{flex:1;min-width:0;font:700 22px/1.2 GenSeki,"PingFang TC",sans-serif;color:inherit;border:0;background:none;padding:4px 0;border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:2px;margin:0 -6px 10px}
+.chips button{padding:6px 11px}
+#tabs{flex-wrap:nowrap;gap:0;justify-content:space-between}
+#tabs button{padding:6px 8px}
+.soft button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:700}
+#slots{display:flex;gap:10px;margin:4px 0 12px}
+#slots button,#colors button{padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px oklch(.24 .012 95/.16)}
+#slots button{width:40px;height:40px}
+#slots button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+#colors{display:grid;grid-template-columns:repeat(9,1fr);gap:7px;margin-bottom:16px}
+#colors button{aspect-ratio:1}
+#colors label{grid-column:span 2;display:grid;place-items:center;position:relative;border-radius:99px;background:var(--soft);font-size:13px;cursor:pointer}
+#colors input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#sliders label{display:grid;grid-template-columns:38px 1fr;align-items:center;height:32px}
+#sliders input{width:100%;accent-color:var(--coral)}
+.row{display:flex;justify-content:space-between;margin:10px -8px 0}
+.row button,.row select{padding:8px 10px}
+.end{margin-top:4px}
+#remove{color:oklch(.50 .18 30)}
+@media(max-width:640px){
+header{padding:12px 14px;flex-wrap:wrap;gap:2px 10px}#status{font-size:13px}h1{font-size:20px}.tools{margin:0 -10px;width:calc(100% + 20px);justify-content:space-between;gap:0}.tools button{padding:8px 10px}.tools .main{padding:8px 14px}
+#actions button{padding:9px 13px;font-size:16px}
+#panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:50%;border-radius:24px 24px 0 0;padding:14px 18px}}
