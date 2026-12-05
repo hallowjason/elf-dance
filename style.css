@@ -1,5 +1,5 @@
-@font-face{font-family:GenSeki;font-weight:400;font-display:swap;src:url(fonts/genseki-400.woff2?v=5) format("woff2")}
-@font-face{font-family:GenSeki;font-weight:700;font-display:swap;src:url(fonts/genseki-700.woff2?v=5) format("woff2")}
+@font-face{font-family:GenSeki;font-weight:400;font-display:swap;src:url(fonts/genseki-400.woff2?v=6) format("woff2")}
+@font-face{font-family:GenSeki;font-weight:700;font-display:swap;src:url(fonts/genseki-700.woff2?v=6) format("woff2")}
 :root{--paper:oklch(.955 .010 95);--sheet:oklch(.995 .003 95);--ink:oklch(.24 .012 95);--dim:oklch(.48 .010 95);--soft:oklch(.92 .012 95);--coral:oklch(.62 .17 38);--green:oklch(.50 .10 158);color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}

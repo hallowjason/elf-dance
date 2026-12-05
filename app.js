@@ -175,7 +175,7 @@ function panel() {
     slot = 0; panel(); save();
   })));
   $('#tabs').replaceChildren(...PARTS.map(p => button(WEAR[p].label, p === part, () => { part = p; slot = 0; panel(); })));
-  $('#styles').replaceChildren(...Object.entries(w.styles).map(([k, s]) => button(s.name, k === L.style, () => { L.style = k; slot = 0; while (L.c.length < s.n) L.c.push(any(COLORS)); panel(); save(); })));
+  $('#styles').replaceChildren(...Object.entries(w.styles).map(([k, s]) => button(s.name, k === L.style, () => { L.style = k; slot = 0; if (s.c) L.c = [...s.c]; while (L.c.length < s.n) L.c.push(any(COLORS)); panel(); save(); })));
   const n = st?.n || 0;
   $('#slots').hidden = $('#colors').hidden = !n;
   $('#slots').replaceChildren(...L.c.slice(0, n).map((c, i) => { const b = button('', i === slot, () => { slot = i; panel(); }); b.style.background = c; b.ariaLabel = `第 ${i + 1} 個顏色`; return b; }));
